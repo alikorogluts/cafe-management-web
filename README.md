@@ -7,6 +7,8 @@ A Turkish-language café management application built with **ASP.NET Core MVC an
 ![SQL Server](https://img.shields.io/badge/SQL_Server-ADO.NET-CC2927?logo=microsoftsqlserver&logoColor=white)
 [![Build](https://github.com/alikorogluts/cafe-management-web/actions/workflows/build.yml/badge.svg)](https://github.com/alikorogluts/cafe-management-web/actions/workflows/build.yml)
 
+The Windows Forms counterpart is available in [Cafe Management Desktop](https://github.com/alikorogluts/cafe-management-desktop).
+
 ## Overview
 
 The original AMC project was designed to help café operators organize ingredients, define recipes and calculate menu costs using a centralized database.
