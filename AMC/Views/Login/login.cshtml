@@ -1,0 +1,64 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-6 col-xl-5">
+            <div class="card shadow-lg o-hidden border-0 my-5">
+                <div class="card-body p-0">
+                    <!-- Bu kısmı doğru yazdım -->
+                    @if (TempData["SuccessMessage"] != null)
+
+                    {
+                        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+                    }
+                    @if (!ViewData.ModelState.IsValid)
+
+                    {
+
+                        foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+
+                        {
+                            <div class="alert alert-danger">@error.ErrorMessage</div>
+                        }
+
+                    }
+
+
+                            <div class="p-5">
+                                <div class="text-center">
+                                    <h4 class="text-dark mb-4">Hoş Geldiniz!</h4>
+                                </div>
+                                <form class="user" method="post">
+                                    <div class="mb-3">
+                                        <input class="form-control form-control-user" type="email" id="exampleInputEmail" aria-describedby="emailHelp" placeholder="E-posta Adresini Girin..." name="email" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <input class="form-control form-control-user" type="password" id="exampleInputPassword" placeholder="Şifre" name="sifre" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <div class="form-check small">
+                                            <input class="form-check-input" type="checkbox" id="formCheck-1">
+                                            <label class="form-check-label" for="formCheck-1">Beni Hatırla</label>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary d-block btn-user w-100" type="submit">Giriş Yap</button>
+                                </form>
+
+                                <div class="text-center mt-3">
+                                    <a class="small" href="@Url.Action("kayitOl", "Login")">Hesap Oluştur!</a>
+                                </div>
+                            </div>
+
+
+
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

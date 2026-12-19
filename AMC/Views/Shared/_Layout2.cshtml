@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html data-bs-theme="light" lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Giriş - Marka</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i&amp;display=swap">
+    <link rel="stylesheet" href="~/fonts/fontawesome-all.min.css" />
+    @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+    <style>
+        body {
+            background-image: url('/img/dağ yollarında sokaklambaları ile aydınlamış bir yol ve yıldızlı iskandiva geceleri gibi ışık kiriliğinin çok olduğunda görülen ışıların gözüktüğü bir duvar kağıdı.png');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            backdrop-filter: blur(10px);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.8); /* Transparan arka plan */
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    @RenderBody()
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="~/js/bs-init.js" asp-append-version="true"></script>
+    <script src="~/js/chart.min.js" asp-append-version="true"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/theme.js" asp-append-version="true"></script>
+</body>
+
+</html>

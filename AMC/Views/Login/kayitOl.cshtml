@@ -1,0 +1,61 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-6 col-xl-5">
+            <div class="card shadow-lg o-hidden border-0">
+                <div class="card-body p-0">
+                    <div class="p-5">
+                        <div class="text-center">
+                            <h4 class="text-dark mb-4">Hoş Geldiniz!</h4>
+                        </div>
+
+                        @if (TempData["SuccessMessage"] != null)
+                        {
+                            <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+                        }
+                        @if (!ViewData.ModelState.IsValid)
+                        {
+                            foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                            {
+                                <div class="alert alert-danger">@error.ErrorMessage</div>
+                            }
+                        }
+
+
+
+                        <form method="post">
+                            <div class="mb-3">
+                                <input type="text" class="form-control" id="ad" name="ad" placeholder="Ad" required style="padding: 15px; border-radius: 30px;">
+                            </div>
+                            <div class="mb-3">
+                                <input type="text" class="form-control" id="soyad" name="soyad" placeholder="Soyad" required style="padding: 15px; border-radius: 30px;">
+                            </div>
+                            <div class="mb-3">
+                                <input type="email" class="form-control" id="eposta" name="eposta" placeholder="Email" required style="padding: 15px; border-radius: 30px;">
+                            </div>
+                            <div class="mb-3">
+                                <input type="text" class="form-control" id="telefon" name="telefon" placeholder="Telefon(İsteğe Bağlı)" style="padding: 15px; border-radius: 30px;">
+                            </div>
+                            <div class="mb-3">
+                                <input type="password" class="form-control" id="sifre" name="sifre" placeholder="Şifre" required style="padding: 15px; border-radius: 30px;">
+                            </div>
+                            <div class="mb-3">
+                                <input type="password" class="form-control" id="sifreTekrar" name="sifreTekrar" placeholder="Şifreyi Tekrarla" required style="padding: 15px; border-radius: 30px;">
+                            </div>
+
+                            <button class="btn btn-primary d-block btn-user w-100" type="submit" style="padding: 15px; border-radius: 30px;">Kayıt Ol</button>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

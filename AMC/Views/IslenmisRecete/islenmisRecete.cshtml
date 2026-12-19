@@ -1,0 +1,171 @@
+﻿<div class="container-fluid">
+    <h3 class="text-dark mb-4">İşlenmiş Reçete</h3>
+    <div class="card shadow">
+        <div class="card-header py-3">
+            <p class="text-primary m-0 fw-bold">İşlenmiş Ürün Oluştur</p>
+        </div>
+        <div class="card-body">
+            @if (!string.IsNullOrWhiteSpace(ViewData["mesaj"] as string))
+            {
+                if (ViewData["mesaj"] == "Kayıt Başarılı")
+                {
+                    <div class="alert alert-success">@ViewData["mesaj"]</div>
+                }
+                if (ViewData["mesaj"] == "Bu ürün daha önce eklenmiş.")
+                {
+                    <div class="alert alert-warning">@ViewData["mesaj"]</div>
+                }
+                if (!(ViewData["mesaj"] == "Kayıt Başarılı" || ViewData["mesaj"] == "Bu ürün daha önce eklenmiş."))
+                {
+                    <div class="alert alert-danger">@ViewData["mesaj"]</div>
+                }
+            }
+
+            <form asp-action="receteKaydet" method="post" id="receteForm">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label"><strong>Menü Adı</strong></label>
+                        <input class="form-control" type="text" placeholder="Menü adı giriniz..." name="MenuAdi">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label"><strong>Ürün Adı</strong></label>
+                        <select class="form-select" name="UrunId" id="urunSelect">
+                            <option value="">Ürün Adı Seçiniz...</option>
+                            @foreach (var urun in Model.Urunler)
+                            {
+                                <option value="@urun.urunId" data-urunad="@urun.urunler">@urun.urunler</option>
+                            }
+                        </select>
+                        <!-- Hidden field to store the selected product name -->
+                        
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label"><strong>Reçete Gramı</strong></label>
+                        <input class="form-control" type="text" placeholder="Kaç gram kullanacağınızı giriniz..." name="ReceteGrami">
+                    </div>
+                </div>
+                <button class="btn btn-primary w-100" type="submit">Kaydet</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow mt-3">
+        <div class="card-header py-3">
+            <p class="text-primary m-0 fw-bold">İşlenmiş Reçete</p>
+        </div>
+        <div class="card-body">
+            <input class="form-control mb-3" id="searchInput" type="text" placeholder="Tabloda arayın...">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover table-bordered" id="receteTable">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Menü Adı</th>
+                            <th>Ürün Adı</th>
+                            <th>Alış Fiyatı</th>
+                            <th>Reçete Gramı</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var recete in Model.Receteler)
+                        {
+                            <tr>
+                                <td>@recete.MenuAdi</td>
+                                <td>@recete.UrunAdi</td>
+                                <td>@recete.AlisFiyati</td>
+                                <td>@recete.ReceteGrami</td>
+                                <td>
+                                    <form asp-action="receteSil"
+                                          asp-route-receteId="@recete.ReceteId"
+                                          asp-route-urunId="@recete.UrunId"
+                                          asp-route-menuId="@recete.MenuId"
+                                          asp-route-menuAdi="@recete.MenuAdi"
+                                          method="post">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">
+                                            Sil
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+                <p class="m-0">Showing 1 to 10 of 27</p>
+                <nav>
+                    <ul class="pagination m-0">
+                        <li class="page-item disabled"><a class="page-link" href="#">«</a></li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">»</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+   
+
+    // Tablo Arama
+    document.getElementById("searchInput").addEventListener("input", function () {
+        const filter = this.value.toLowerCase();
+        const rows = document.querySelectorAll("#receteTable tbody tr");
+
+        rows.forEach(row => {
+            const text = row.innerText.toLowerCase();
+            row.style.display = text.includes(filter) ? "" : "none";
+        });
+    });
+
+
+    function mergeTableCells() {
+        // Tabloyu ve satırları seçiyoruz
+        const table = document.querySelector('#receteTable');
+        const rows = Array.from(table.querySelectorAll('tbody tr'));
+
+        // Tabloyu boşsa işlem yapmıyor
+        if (rows.length === 0) {
+            console.log("Tablo boş, işlem yapılmayacak.");
+            return;
+        }
+
+        // Verileri "Menü Adı"na göre alfabetik olarak sıralıyoruz
+        rows.sort((a, b) => {
+            const menuA = a.cells[0].textContent.trim();
+            const menuB = b.cells[0].textContent.trim();
+            return menuA.localeCompare(menuB); // alfabetik sıralama
+        });
+
+        // Tabloyu sıraladıktan sonra yeniden tbody'ye ekliyoruz
+        const tbody = table.querySelector('tbody');
+        tbody.innerHTML = ''; // önceki içerikleri temizle
+        rows.forEach(row => tbody.appendChild(row)); // sıralı satırları ekle
+
+        // Menü Adı sütununu birleştirmek için map oluşturuyoruz
+        const cellMap = new Map();
+
+        rows.forEach(row => {
+            const cell = row.cells[0]; // "Menü Adı" sütunu
+            const value = cell.textContent.trim();
+
+            if (cellMap.has(value)) {
+                const previousCell = cellMap.get(value);
+                cell.style.display = 'none'; // Yeni hücreyi gizle
+                previousCell.rowSpan += 1; // Önceki hücrenin rowspan'ını artır
+            } else {
+                cellMap.set(value, cell); // Yeni hücreyi kaydet
+                cell.rowSpan = 1; // Başlangıçta rowspan 1
+                cell.classList.add('text-center', 'align-middle'); // Bootstrap ile ortala
+            }
+        });
+    }
+
+  
+
+    // Sayfa yüklendiğinde fonksiyonu çalıştır
+    document.addEventListener('DOMContentLoaded', mergeTableCells);
+</script>
+

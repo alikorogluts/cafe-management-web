@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-6 col-xl-5">
+            <div class="card shadow-lg o-hidden border-0 my-5">
+                <div class="card-body p-0">
+                    <div class="card-body text-center">
+                        <h1 class="card-title">E-Posta Doğrulama</h1>
+                        <p class="card-text mb-4">Lütfen e-posta adresinize gönderilen doğrulama kodunu girin.</p>
+                        @if (TempData["SuccessMessage"] != null)
+                        {
+                            <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+                        }
+                        @if (!ViewData.ModelState.IsValid)
+                        {
+                            foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                            {
+                                <div class="alert alert-danger">@error.ErrorMessage</div>
+                            }
+                        }
+                        <form method="POST">
+                            <div class="mb-3">
+                                <input type="text" name="kod" class="form-control text-center" placeholder="Doğrulama Kodu" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Doğrula</button>
+                        </form>
+                        <p class="resend-text mt-3">
+                            Doğrulama kodunu almadınız mı?
+                            <a href="/resend-code">Tekrar Gönder</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

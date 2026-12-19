@@ -1,0 +1,97 @@
+﻿@model IEnumerable<AMC.Models.UrunlerModel>
+
+@{
+    ViewData["Title"] = "Ürünler";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <h3 class="text-dark mb-4">Ürünler</h3>
+    <div class="card shadow">
+        <div class="card-header py-3">
+            <p class="text-primary m-0 fw-bold">Ürün Ekle</p>
+        </div>
+        <div class="card-body">
+            @if (!string.IsNullOrWhiteSpace(ViewData["mesaj"] as string))
+            {
+                if (ViewData["mesaj"] == "Kayıt Başarılı")
+                {
+                    <div class="alert alert-success">@ViewData["mesaj"]</div>
+                }
+                if (ViewData["mesaj"] == "Bu ürün daha önce eklenmiş.")
+                {
+                    <div class="alert alert-warning">@ViewData["mesaj"]</div>
+                }
+                if (!(ViewData["mesaj"] == "Kayıt Başarılı" || ViewData["mesaj"] == "Bu ürün daha önce eklenmiş."))
+                {
+                    <div class="alert alert-danger">@ViewData["mesaj"]</div>
+                }
+            }
+
+            <form asp-action="urunEkle" method="post">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label"><strong>Ürün Adı</strong></label>
+                        <input class="form-control" type="text" placeholder="Ürün adı giriniz..." name="urunler" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label"><strong>Ücret</strong></label>
+                        <input class="form-control" type="text" placeholder="Ücretini giriniz..." name="ucret" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label"><strong>Kilogram</strong></label>
+                        <input class="form-control" type="text" placeholder="Kilogramını giriniz..." name="kilogram" required>
+                    </div>
+                </div>
+                <button class="btn btn-primary w-100" type="submit">Kaydet</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow mt-3">
+        <div class="card-header py-3">
+            <p class="text-primary m-0 fw-bold">Ürünler Tablosu</p>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Ürün Adı</th>
+                            <th>Ücret</th>
+                            <th>Kilogram</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var urun in Model)
+                        {
+                            <tr>
+                                <td>@urun.urunler</td>
+                                <td>@urun.ucret</td>
+                                <td>@urun.kilogram</td>
+                                <td>
+                                    <form asp-action="urunSil" asp-route-urunId="@urun.urunId" method="post">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">Sil</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+                <p class="m-0">Showing 1 to 10 of 27</p>
+                <nav>
+                    <ul class="pagination m-0">
+                        <li class="page-item disabled"><a class="page-link" href="#">«</a></li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">»</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>

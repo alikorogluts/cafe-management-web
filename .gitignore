@@ -1,0 +1,15 @@
+[Bb]in/
+[Oo]bj/
+.vs/
+.idea/
+*.user
+*.suo
+*.pubxml.user
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+appsettings.Local.json
+appsettings.Production.json
+.DS_Store
