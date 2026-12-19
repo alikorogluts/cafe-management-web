@@ -22,13 +22,13 @@ The original AMC project was designed to help café operators organize ingredien
 | Prepared recipes | Organize processed and reusable recipe components |
 | Accounts | Registration, email verification and session-based login |
 
-## Interface previews
+## Interface screenshots
 
-These static illustrations are based on the original Razor views and design assets. They use sample data and are **not live application screenshots**.
+Actual browser captures of the original Razor login and registration views, rendered from the recovered project's local .NET 10 compatibility test copy. The published application source still targets .NET 6; no database-backed workflows were exercised for these images.
 
-| Account login | Ingredient management |
+| Sign in | Registration |
 | --- | --- |
-| ![Login preview](docs/screenshots/login-preview.jpg) | ![Products preview](docs/screenshots/products-preview.jpg) |
+| [![Cafe Management sign in](docs/screenshots/login.jpg)](docs/screenshots/login.jpg) | [![Cafe Management registration](docs/screenshots/register.jpg)](docs/screenshots/register.jpg) |
 
 ## Technology
 
